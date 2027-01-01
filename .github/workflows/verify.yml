@@ -1,0 +1,37 @@
+name: Forma checks
+on:
+  push:
+    paths-ignore: ['README.md','docs/**']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  store:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: ephemeral
+          POSTGRES_DB: shop
+        ports: ['5432:5432']
+        options: --health-cmd "pg_isready -U postgres" --health-interval 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Test transactions on PostgreSQL
+        run: mvn -B -ntp test
+        env:
+          DB_URL: jdbc:postgresql://localhost:5432/shop
+          DB_USER: postgres
+          DB_PASSWORD: ephemeral
+      - name: Verify embedded demo database
+        run: mvn -B -ntp package
