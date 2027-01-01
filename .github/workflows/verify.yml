@@ -28,10 +28,10 @@ jobs:
           java-version: '21'
           cache: maven
       - name: Test transactions on PostgreSQL
-        run: mvn -B -ntp test
+        run: mvn -s settings.xml -B -ntp test
         env:
           DB_URL: jdbc:postgresql://localhost:5432/shop
           DB_USER: postgres
           DB_PASSWORD: ephemeral
       - name: Verify embedded demo database
-        run: mvn -B -ntp package
+        run: mvn -s settings.xml -B -ntp package
