@@ -1,5 +1,7 @@
 # Forma Commerce
 
+**[Shop the live demo →](https://forma-commerce-risan.onrender.com/)**　·　[Verified test run](https://github.com/CodeCraftRisan/Forma-Commerce/actions/runs/53153508237)　·　No password needed
+
 [![Forma checks](https://github.com/CodeCraftRisan/Forma-Commerce/actions/workflows/verify.yml/badge.svg)](https://github.com/CodeCraftRisan/Forma-Commerce/actions/workflows/verify.yml)
 
 A furniture store for a fictional Bangladesh design studio. Shop nine pieces, simulate a payment and follow the same order through fulfilment in the admin view. Built with Java 21, Spring Boot, Spring Security, JDBC, React and Docker.
