@@ -1,0 +1,7 @@
+target
+web/node_modules
+.git
+.env
+*.png
+src/main/resources/static/ui.*
+src/main/resources/static/*.woff2

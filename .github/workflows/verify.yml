@@ -33,5 +33,20 @@ jobs:
           DB_URL: jdbc:postgresql://localhost:5432/shop
           DB_USER: postgres
           DB_PASSWORD: ephemeral
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - run: npm ci && npm run build
+        working-directory: web
       - name: Verify embedded demo database
         run: mvn -s settings.xml -B -ntp package
+      - name: Browser and HTTP regression
+        run: |
+          java -Xmx215m -XX:+UseSerialGC -jar target/forma-1.0.jar > "$RUNNER_TEMP/store.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" || true; tail -25 "$RUNNER_TEMP/store.log"' EXIT
+          python3 -m venv "$RUNNER_TEMP/env"
+          source "$RUNNER_TEMP/env/bin/activate"
+          python -m pip install -q playwright==1.55.0
+          curl --retry 45 --retry-all-errors --retry-delay 1 -fsS http://127.0.0.1:8080/health
+          python tests/shop.py

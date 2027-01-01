@@ -1,0 +1,8 @@
+target/
+web/node_modules/
+src/main/resources/static/ui.*
+src/main/resources/static/*.woff2
+.env
+*.log
+*.png
+__pycache__/
